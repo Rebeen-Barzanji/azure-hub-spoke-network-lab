@@ -1,11 +1,11 @@
 name: Validate Bicep
 
 on:
+  workflow_dispatch:
   push:
-    paths: ['bicep/**']
+    paths: ['bicep/**', '.github/workflows/**']
   pull_request:
     paths: ['bicep/**']
-
 jobs:
   build:
     runs-on: ubuntu-latest
