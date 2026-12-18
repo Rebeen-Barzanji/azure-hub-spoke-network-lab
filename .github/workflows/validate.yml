@@ -1,0 +1,20 @@
+name: Validate Bicep
+
+on:
+  push:
+    paths: ['bicep/**']
+  pull_request:
+    paths: ['bicep/**']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Bicep
+        run: az bicep install
+      - name: Build and lint
+        run: |
+          az bicep build --file bicep/main.bicep
+          az bicep lint --file bicep/main.bicep
+          az bicep build-params --file bicep/main.bicepparam
