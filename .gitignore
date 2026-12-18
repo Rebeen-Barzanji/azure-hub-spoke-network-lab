@@ -1,0 +1,5 @@
+*.json
+*.local.bicepparam
+.env
+.azure/
+.DS_Store
